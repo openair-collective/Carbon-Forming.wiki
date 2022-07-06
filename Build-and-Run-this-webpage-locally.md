@@ -22,7 +22,7 @@ Next we are going to setup the environment, this only needs to be done once. Ope
 
 To start the server type the following commands:
 
-    cd docs
+    cd CyanContest
     bundle exec jekyll serve
 
 That's it! you're done 🥇
