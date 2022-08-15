@@ -8,8 +8,8 @@ classDiagram
   TeamMember -- Team
   Team "1" --> "0..*" Project : projects
   Competition "1" --> "0..*" Project : projects
-  Team "1" <.. "0..*" User : members
-  User "1" <.. "0..*" Team : teams
+  Team "1" ..> "0.." User : members
+  User "1" ..> "1..*" Team : teams
   
   class User {
     +String _id
