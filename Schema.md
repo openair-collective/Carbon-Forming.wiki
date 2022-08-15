@@ -1,3 +1,6 @@
+# Application Schema [DRAFT]
+
+
 ```mermaid
 classDiagram
   User -- Team : admin
