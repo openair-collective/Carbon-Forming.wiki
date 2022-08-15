@@ -4,7 +4,6 @@
 ```mermaid
 classDiagram
   User -- Team : admin
-  Team "1" --> "0..*" User : members
   Team "1" <-- "0..*" Project : projects
   Competition "1" <-- "0..*" Project : projects
   
