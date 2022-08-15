@@ -10,34 +10,38 @@ classDiagram
   Competition "1" --> "0..*" Project : projects
   Team "1" ..> "1..*" User : members
   User "1" ..> "1..*" Team : teams
+  Competition "1" ..> "1..*" Team : teams
+  Team "1" ..> "1..*" Competition : competitions
   
   class User {
-    +String _id
+    +ObjectId _id
     +String _discordId
   } 
 
   class TeamMember {
-    +String _id
-    +String team_id
-    +String user_id
+    +ObjectId _id
+    +ObjectId team_id
+    +ObjectId user_id
     +Boolean admin
   }
 
   class Team {
-    +String _id
+    +ObjectId _id
     +String name
   }
   
   %% How are competitions created?
   class Competition {
-    +String _id
+    +ObjectId _id
     +String name
     +DateTime start
     +DateTime end
   }
 
   class Project {
-    +String _id
+    +ObjectId _id
+    +ObjectId team_id
+    +ObjectId competition_id
     +String name
     +ProjectState state
   }
