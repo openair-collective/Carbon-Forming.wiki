@@ -55,3 +55,29 @@ classDiagram
 
 ```
 ***
+---
+```mermaid
+erDiagram
+  Team ||..|{ Project : contains
+  Competition }|--|{ Project : contains
+  TeamUser }|--|| User : has
+  TeamUser }|--|| Team : has
+  User {
+    string id
+    string discordId
+  }
+  Team {
+    string id
+  }
+  TeamUser {
+    string user_id
+    string team_id
+    bool admin
+  }
+  Competition {
+    string id
+  }
+  Project {
+    string id
+  }
+```
