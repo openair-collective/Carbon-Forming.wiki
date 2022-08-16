@@ -59,7 +59,7 @@ classDiagram
 ```mermaid
 erDiagram
   Team ||..|{ Project : contains
-  Competition }|--|{ Project : contains
+  Competition ||--|{ Project : contains
   TeamUser }|--|| User : has
   TeamUser }|--|| Team : has
   User {
@@ -70,8 +70,9 @@ erDiagram
     string id
   }
   TeamUser {
-    string user_id
-    string team_id
+    string id
+    string user_id FK
+    string team_id FK
     bool admin
   }
   Competition {
@@ -79,5 +80,7 @@ erDiagram
   }
   Project {
     string id
+    string competition_id FK
+    string team_id FK
   }
 ```
