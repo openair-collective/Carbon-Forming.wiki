@@ -62,22 +62,27 @@ erDiagram
   Competition ||--|{ Project : contains
   TeamUser }|--|| User : has
   TeamUser }|--|| Team : has
+
   User {
     string id
     string discordId
   }
+
   Team {
     string id
   }
+
   TeamUser {
     string id
     string user_id FK
     string team_id FK
     bool admin
   }
+
   Competition {
     string id
   }
+
   Project {
     string id
     string competition_id FK
