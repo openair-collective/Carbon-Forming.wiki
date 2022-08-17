@@ -1,4 +1,4 @@
-# Application Schema [DRAFT]
+## Application Schema [DRAFT]
 
 ```mermaid
 erDiagram
