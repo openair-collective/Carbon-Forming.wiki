@@ -4,8 +4,8 @@
 erDiagram
   Team ||..|{ Project : has_many
   Competition ||--|{ Project : has_many
-  TeamUser }|--|| User : has
-  TeamUser }|--|| Team : has
+  TeamMembership }|--|| User : has
+  TeamMembership }|--|| Team : has
 
   User {
     string id PK
@@ -19,11 +19,11 @@ erDiagram
     string city
   }
 
-  TeamUser {
+  TeamMembership {
     string id PK
     string user_id FK
     string team_id FK
-    bool admin
+    integer role "admin = 0, standard = 1"
   }
 
   Competition {
@@ -35,8 +35,20 @@ erDiagram
   }
 
   Project {
-    string id
+    string id PK
     string competition_id FK
     string team_id FK
+    string name
+    string documentation
+    number captured_co2
+    boolean terms
+    integer state "draft = 0, submitted = 1"
   }
 ```
+
+## Sample Queries [DRAFT]
+
+* All Competitions (active/inactive?)
+* All Projects that belong to a Competition
+* All Users that belong to a Team
+* All Projects that belong to a Team
