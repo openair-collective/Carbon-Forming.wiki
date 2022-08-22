@@ -11,7 +11,7 @@ sequenceDiagram
     Discord-->>Firebase: Authorized
     activate Firebase
     deactivate Discord
-    Note right of Firebase: Find/create Firestore User (discordId)
+    Note right of Firebase: Find/create Firebase User using discordId. Return Firebase/Discord tokens.
     Firebase-->>User: Return Firebase/Discord tokens
     deactivate Firebase
             
