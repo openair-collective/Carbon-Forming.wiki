@@ -6,7 +6,7 @@ sequenceDiagram
     activate Firebase
     Firebase-->>User: Redirect to Discord Auth
     deactivate Firebase
-    User-->>Discord: Authenticate
+    User->>Discord: Authenticate
     activate Discord
     Discord->>Firebase: Create Firebase/Discord Tokens (Authorize)
     activate Firebase
