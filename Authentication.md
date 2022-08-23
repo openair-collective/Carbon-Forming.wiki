@@ -2,17 +2,19 @@
 
 ```mermaid
 sequenceDiagram
-    User->>Firebase: Login to IDP
+    Client->>Firebase: Login to IDP
     activate Firebase
-    Firebase->>User: Redirect to Discord auth
+    Firebase->>Client: Redirect to Discord auth
     deactivate Firebase
-    User->>Discord: Authenticate/Authorize
+    Client->>Discord: Authenticate/Authorize
     activate Discord
-    Discord-->>Firebase: Authorized
-    activate Firebase
+    Discord-->>Client: Redirect with OAuth 2.0 Auth Code
+    activate Client
     deactivate Discord
-    Note right of Firebase: Find/create Firebase User using discordId. Return Firebase/Discord tokens.
-    Firebase-->>User: Return Firebase/Discord tokens
+    Client->>Firebase: Auth Code to Firebase
+    activate Firebase
+    Note right of Firebase: Find/create Firebase User using discordId.
+    Firebase-->>Client: Return Firebase/Discord tokens
     deactivate Firebase
             
 ```
