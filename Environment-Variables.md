@@ -5,8 +5,9 @@ Support Vite [Env Variables and Modes](https://vitejs.dev/guide/env-and-mode.htm
 | Name  | Value |
 | ----- | ----- |
 | VITE_DISCORD_GUILD_ID | OpenAir Discord Guild/Server ID |
-| VITE_FIREBASE_EMULATOR_AUTH_URI | Firebase Auth Emulator URI <br/> Default value: http://localhost:9099 |
-| VITE_FIREBASE_FUNCTIONS_URI | Firebase Cloud Functions Emulator URI <br/> http://localhost:5001/openair-demo/us-central1 |
+| VITE_FIREBASE_EMULATOR_AUTH_URI<sup>*</sup> | Firebase Auth Emulator URI <br/> Default value: http://localhost:9099 |
+
+*required in .env.local or .env.development only
 
 # Firebase Emulator - Cloud Functions
 
