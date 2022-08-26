@@ -1,6 +1,4 @@
-# Environment Variables
-
-## Vite
+# Vite
 
 Support Vite [Env variables and Modes](https://vitejs.dev/guide/env-and-mode.html#env-files)
 
@@ -10,7 +8,7 @@ Support Vite [Env variables and Modes](https://vitejs.dev/guide/env-and-mode.htm
 | VITE_FIREBASE_EMULATOR_AUTH_URI | Firebase Auth Emulator URI <br/> Default value: http://localhost:9099 |
 | VITE_FIREBASE_FUNCTIONS_URI | Firebase Cloud Functions Emulator URI <br/> http://localhost:5001/openair-demo/us-central1 |
 
-## Firebase Emulator - Cloud Functions
+# Firebase Emulator - Cloud Functions
 
 Support the [Cloud Functions emulator](https://firebase.google.com/docs/functions/config-env#emulator_support)
 
