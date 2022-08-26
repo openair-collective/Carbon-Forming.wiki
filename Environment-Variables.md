@@ -1,6 +1,6 @@
 # Vite
 
-Support Vite [Env variables and Modes](https://vitejs.dev/guide/env-and-mode.html#env-files)
+Support Vite [Env Variables and Modes](https://vitejs.dev/guide/env-and-mode.html#env-files)
 
 | Name  | Value |
 | ----- | ----- |
