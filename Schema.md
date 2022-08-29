@@ -18,6 +18,7 @@ erDiagram
     string state "region, province"
     string city
     string avatar "uri or cloud store reference"
+    boolean terms "uri or cloud store reference"
   }
 
   TeamMembership {
