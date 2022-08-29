@@ -3,11 +3,24 @@
 Support Vite [Env Variables and Modes](https://vitejs.dev/guide/env-and-mode.html#env-files)
 
 | Name  | Value |
-| ----- | ----- |
+| :-- | ----- |
 | VITE_DISCORD_GUILD_ID | OpenAir Discord Guild/Server ID |
-| VITE_FIREBASE_EMULATOR_AUTH_URI<sup>*</sup> | Firebase Auth Emulator URI <br/> Default value: http://localhost:9099 |
+| VITE_FIREBASE_REDIRECT_PATH | Firebase Redirect cloud function path |
+| VITE_FIREBASE_TOKEN_PATH | Firebase Token cloud function path |
 
-*required in .env.local or .env.development only
+### Firebase Config Object Values
+
+Read more about these values [here](https://firebase.google.com/docs/web/learn-more#config-object). Values depend on Firebase project.
+
+| Name | Value |
+| :-- | :---: |
+| VITE_FIREBASE_API_KEY | -- 
+| VITE_FIREBASE_AUTH_DOMAIN | -- 
+| VITE_FIREBASE_PROJECT_ID | -- 
+| VITE_FIREBASE_STORAGE_BUCKET | -- 
+| VITE_FIREBASE_MESSAGING_SENDER_ID | -- 
+| VITE_FIREBASE_APP_ID | -- 
+
 
 # Firebase Emulator - Cloud Functions
 
