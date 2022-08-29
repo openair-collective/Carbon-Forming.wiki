@@ -17,6 +17,7 @@ erDiagram
     string country
     string state "region, province"
     string city
+    string avatar "uri or cloud store reference"
   }
 
   TeamMembership {
@@ -39,10 +40,16 @@ erDiagram
     string competition_id FK
     string team_id FK
     string name
-    string documentation
+    string bill_of_materials "link or file upload?"
+    string design_doc "link or file upload?"
     number captured_co2
-    boolean terms
+    boolean opensource_terms
     integer state "draft = 0, submitted = 1"
+    number measurement_start
+    number measurement_end
+    number humidity
+    number temp
+    number energy
   }
 ```
 
