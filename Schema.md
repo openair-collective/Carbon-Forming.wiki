@@ -4,12 +4,11 @@
 erDiagram
   Team ||..|{ Project : has_many
   Competition ||--|{ Project : has_many
-  TeamMembership }|--|| User : has
-  TeamMembership }|--|| Team : has
+  TeamUser }|--|| User : has
+  TeamUser }|--|| Team : has
 
   User {
-    string id PK
-    string discordId
+    string id PK "discordId"
   }
 
   Team {
@@ -21,7 +20,7 @@ erDiagram
     boolean terms "uri or cloud store reference"
   }
 
-  TeamMembership {
+  TeamUser {
     string id PK
     string user_id FK
     string team_id FK
@@ -41,7 +40,7 @@ erDiagram
     string competition_id FK
     string team_id FK
     string name
-    string bill_of_materials "link or file upload?"
+    array bill_of_materials 
     string design_doc "link or file upload?"
     number captured_co2
     boolean opensource_terms
@@ -54,9 +53,11 @@ erDiagram
   }
 ```
 
-## Sample Queries [DRAFT]
+## Queries [DRAFT]
 
-* All Competitions (active/inactive?)
-* All Projects that belong to a Competition
-* All Users that belong to a Team
-* All Projects that belong to a Team
+* User Teams
+* Team Users
+* All Teams
+* Team Projects
+* All Competitions
+* Competition Projects
