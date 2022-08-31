@@ -17,13 +17,13 @@ erDiagram
     string state "region, province"
     string city
     string avatar "uri or cloud store reference"
-    boolean terms "uri or cloud store reference"
+    boolean terms
   }
 
   TeamUser {
     string id PK
-    string user_id FK
     string team_id FK
+    string user_id FK
     integer role "admin = 0, standard = 1"
   }
 
@@ -37,8 +37,6 @@ erDiagram
 
   Project {
     string id PK
-    string competition_id FK
-    string team_id FK
     string name
     array bill_of_materials 
     string design_doc "link or file upload?"
@@ -51,13 +49,30 @@ erDiagram
     number temp
     number energy
   }
+
+  TeamProject {
+    string id PK
+    string team_id FK
+    string project_id FK
+  }
+
+  CompetitionProject {
+    string id PK
+    string project_id FK
+    string team_id FK
+  }
+
 ```
 
 ## Queries [DRAFT]
 
-* User Teams
-* Team Users
-* All Teams
-* Team Projects
-* All Competitions
-* Competition Projects
+* User - users/{user_id}
+* User Teams - userTeams/{user_id}
+* Team Users - teamUsers/{team_id}
+* Team user - teamUsers/{team_id}/{user_id}
+* All Teams - teams
+* Team Projects - teamProjects/{team_id}
+* Team Project - teamProjects/{team_id}/{project_id}
+* All Competitions - competitions/
+* Competition Projects - competitionProjects/{comp_id}
+* Competition Project - competitionsProjects/{comp_id}/{project_id}
