@@ -2,13 +2,16 @@
 
 ```mermaid
 erDiagram
-  Team ||..|{ Project : has_many
-  Competition ||--|{ Project : has_many
-  TeamUser }|--|| User : has
-  TeamUser }|--|| Team : has
+  User ||..|{ Team : as_team
+  Team ||..|{ User : as_member
+  Team ||..|{ Project : as_project
+  Project ||..|| Team : as_team
+  Competition ||..|{ Project : as_project
+  Project ||..|{ Material : as_materials
 
   User {
     string id PK "discordId"
+    map teams "map<Team.id, boolean>"
   }
 
   Team {
@@ -18,28 +21,15 @@ erDiagram
     string city
     string avatar "uri or cloud store reference"
     boolean terms
-  }
-
-  TeamUser {
-    string id PK
-    string team_id FK
-    string user_id FK
-    integer role "admin = 0, standard = 1"
-  }
-
-  Competition {
-    string id PK
-    string name
-    string description
-    datetime start
-    datetime end
+    map members "map<User.id, string>"
+    map projects "map<Project.id, string>"
   }
 
   Project {
     string id PK
     string name
-    array bill_of_materials 
-    string design_doc "link or file upload?"
+    array bill_of_materials "array<Material>"
+    string design_doc_link "url to remote file or cloud store upload"
     number captured_co2
     boolean opensource_terms
     integer state "draft = 0, submitted = 1"
@@ -48,18 +38,24 @@ erDiagram
     number humidity
     number temp
     number energy
+    Team team
   }
 
-  TeamProject {
+  Competition {
     string id PK
-    string team_id FK
-    string project_id FK
+    string name
+    string description
+    datetime start
+    datetime end
+    map projects "map<Project.id, string>"
   }
 
-  CompetitionProject {
+  Material {
     string id PK
-    string project_id FK
-    string team_id FK
+    string name
+    string price
+    number quantity
+    string url 
   }
 
 ```
@@ -67,12 +63,11 @@ erDiagram
 ## Queries [DRAFT]
 
 * User - users/{user_id}
-* User Teams - userTeams/{user_id}
-* Team Users - teamUsers/{team_id}
-* Team user - teamUsers/{team_id}/{user_id}
-* All Teams - teams
-* Team Projects - teamProjects/{team_id}
-* Team Project - teamProjects/{team_id}/{project_id}
+* Teams - teams
+* User Teams - users/{user_id}/teams
+* Team Users - teams/{team_id}/members
+* Team Projects - teams/{team_id}/projects
+* Project Teams - projects/{project_id}/teams
 * All Competitions - competitions/
-* Competition Projects - competitionProjects/{comp_id}
+* Competition Projects - competitions/{comp_id}/projects
 * Competition Project - competitionsProjects/{comp_id}/{project_id}
