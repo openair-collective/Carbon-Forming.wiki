@@ -38,7 +38,7 @@ erDiagram
     number humidity
     number temp
     number energy
-    Team team
+    Team team_id
   }
 
   Competition {
