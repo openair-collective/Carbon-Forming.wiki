@@ -22,7 +22,6 @@ erDiagram
     string avatar "uri or cloud store reference"
     boolean terms
     map members "map<User.id, string>"
-    map projects "map<Project.id, string>"
   }
 
   Project {
