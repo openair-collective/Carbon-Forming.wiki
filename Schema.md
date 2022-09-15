@@ -4,9 +4,11 @@
 erDiagram
   User ||..|{ Team : contains
   Team ||..|{ User : contains
+  Team ||..|| FileUpload : has
   Project ||..|| Team : belongs_to
   Project ||..|| Competition : belongs_to
   Project ||..|{ Material : contains
+  Project ||..|| FileUpload : has
 
   User {
     string id PK "discordId"
@@ -18,7 +20,7 @@ erDiagram
     string country
     string state "region, province"
     string city
-    string avatar "uri or cloud store reference"
+    string avatar "FileUpload"
     boolean terms
     map members "map<User.id, TeamRole>"
   }
@@ -35,7 +37,8 @@ erDiagram
     string id PK
     string name
     array materials "array<Material>"
-    string design_doc_link "url to remote file or cloud store upload"
+    string design_doc_link "url to remote file"
+    string design_doc "FileUpload"
     number captured_co2
     boolean terms
     integer state "draft = 0, submitted = 1"
@@ -44,8 +47,8 @@ erDiagram
     number humidity
     number temp
     number energy
-    number team_id "Team reference"
-    number competition_id "Competition reference"
+    number team_id "Team.id"
+    number competition_id "Competition.id"
   }
 
   Material {
@@ -56,16 +59,19 @@ erDiagram
     string url 
   }
 
+  FileUpload {
+    string url
+    string filename
+  }
+
 ```
 
 ## Queries [DRAFT]
 
 * User - users/{user_id}
-* Teams - teams
-* User Teams - users/{user_id}/teams
-* Team Users - teams/{team_id}/members
-* Team Projects - teams/{team_id}/projects
-* Project Teams - projects/{project_id}/teams
+* Teams - teams/
+* User Teams - teams where team.id is "in" user.teams.keys array
+* Team Users - users where user.id is "in" team.members.keys array
+* Team Projects - projects where team_id === team.id
 * All Competitions - competitions/
-* Competition Projects - competitions/{comp_id}/projects
-* Competition Project - competitionsProjects/{comp_id}/{project_id}
+* Competition Projects - projects where competition_id === competition.id
