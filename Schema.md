@@ -70,8 +70,8 @@ erDiagram
 
 * User - users/{user_id}
 * Teams - teams/
-* User Teams - teams where team.id is "in" user.teams.keys array
-* Team Users - users where user.id is "in" team.members.keys array
+* User Teams - teams where [members.{user.id}] === true
+* Team Users - users where [teams.{team.id}] != null
 * Team Projects - projects where team_id === team.id
 * All Competitions - competitions/
 * Competition Projects - projects where competition_id === competition.id
