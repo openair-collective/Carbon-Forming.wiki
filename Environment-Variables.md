@@ -20,6 +20,7 @@ Read more about these values [here](https://firebase.google.com/docs/web/learn-m
 | VITE_FIREBASE_STORAGE_BUCKET | -- 
 | VITE_FIREBASE_MESSAGING_SENDER_ID | -- 
 | VITE_FIREBASE_APP_ID | -- 
+| VITE_FIREBASE_MEASUREMENT_ID | -- 
 
 
 # Firebase Emulator - Cloud Functions
