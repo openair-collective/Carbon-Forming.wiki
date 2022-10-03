@@ -17,38 +17,43 @@ erDiagram
 
   Team {
     string id PK
-    string country
-    string state "region, province"
-    string city
+    string location "country, state/region/province, city"
+    string description
     string avatar "FileUpload"
     boolean terms
+    array discord_members "string[]"
     map members "map<User.id, TeamRole>"
+    map projects "map<Project.id, Project>"
   }
 
   Competition {
     string id PK
     string name
     string description
-    datetime start
-    datetime end
+    string rules
+    string criteria
+    datetime start_date
+    datetime end_date
+    array prizes "string[]"
+    map projects "map<Project.id, Project>"
   }
 
   Project {
     string id PK
     string name
-    array materials "array<Material>"
+    array materials "Material[]"
     string design_doc_link "url to remote file"
     string design_doc "FileUpload"
-    number captured_co2
     boolean terms
+    number captured_co2
     integer state "draft = 0, submitted = 1"
     number measurement_start
     number measurement_end
     number humidity
     number temp
     number energy
-    number team_id "Team.id"
-    number competition_id "Competition.id"
+    object team "Team"
+    object competition "Competition"
   }
 
   Material {
