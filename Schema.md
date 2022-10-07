@@ -12,7 +12,7 @@ erDiagram
 
   User {
     string id PK "discordId"
-    map teams "map<Team.id, boolean>"
+    map teams "map<Team.id, TeamRole>"
   }
 
   Team {
