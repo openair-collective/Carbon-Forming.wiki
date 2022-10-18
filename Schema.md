@@ -8,7 +8,6 @@ erDiagram
   Project ||..|| Team : belongs_to
   Project ||..|| Competition : belongs_to
   Project ||..|{ Material : contains
-  Project ||..|| FileUpload : has
 
   User {
     string id PK "discordId"
