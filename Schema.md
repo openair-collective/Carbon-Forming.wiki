@@ -43,7 +43,6 @@ erDiagram
     string name
     array materials "Material[]"
     string design_doc_link "url to remote file"
-    string design_doc "FileUpload"
     boolean terms
     number captured_co2
     integer state "draft = 0, submitted = 1"
