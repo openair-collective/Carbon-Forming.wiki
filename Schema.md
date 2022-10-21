@@ -8,6 +8,7 @@ erDiagram
   Project ||..|| Team : belongs_to
   Project ||..|| Competition : belongs_to
   Project ||..|{ Material : contains
+  Project ||..|| FileUpload : has
 
   User {
     string id PK "discordId"
@@ -43,13 +44,7 @@ erDiagram
     array materials "Material[]"
     string design_doc_link "url to remote file"
     boolean terms
-    number captured_co2
-    integer state "draft = 0, submitted = 1"
-    number measurement_start
-    number measurement_end
-    number humidity
-    number temp
-    number energy
+    string image "FileUpload"
     object team "Team"
     object competition "Competition"
   }
