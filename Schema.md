@@ -17,7 +17,9 @@ erDiagram
 
   Team {
     string id PK
-    string location "country, state/region/province, city"
+    string city
+    string region "state/region/province"
+    string country
     string description
     string avatar "FileUpload"
     boolean terms
