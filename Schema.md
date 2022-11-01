@@ -33,7 +33,9 @@ erDiagram
     string name
     string description
     string rules
-    string criteria
+    string success_criteria
+    string judging_criteria
+    string assessment_metric
     datetime start_date
     datetime end_date
     array prizes "string[]"
