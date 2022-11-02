@@ -7,6 +7,7 @@ erDiagram
   Team ||..|| FileUpload : has
   Project ||..|| Team : belongs_to
   Project ||..|| Competition : belongs_to
+  Ranking ||..|| Competition : belongs_to
   Project ||..|{ Material : contains
   Project ||..|| FileUpload : has
 
@@ -40,6 +41,8 @@ erDiagram
     datetime end_date
     array prizes "string[]"
     map projects "map<Project.id, Project>"
+    map results "map<Project.id', Ranking>"
+    boolean results_disabled
   }
 
   Project {
@@ -59,6 +62,11 @@ erDiagram
     string price
     number quantity
     string url 
+  }
+
+  Ranking {
+    number position
+    any value 
   }
 
   FileUpload {
