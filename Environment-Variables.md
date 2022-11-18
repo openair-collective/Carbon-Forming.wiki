@@ -28,10 +28,10 @@ Read more about these values [here](https://firebase.google.com/docs/web/learn-m
 
 Support the [Cloud Functions emulator](https://firebase.google.com/docs/functions/config-env#emulator_support)
 
-`functions/.secret.local`
+`functions/.env.local`
 
 | Name  | Value |
 | ----- | ----- |
 | DISCORD_CLIENT_ID | Discord Application OAuth CLIENT ID |
 | DISCORD_CLIENT_SECRET | Discord Application OAuth CLIENT SECRET |
-| DISCORD_REDIRECT | Discord OAuth2 Redirect URL <br/> Default value: http://localhost:5173/auth/callback |
+| DISCORD_REDIRECT | Discord OAuth2 Redirect URL <br/> Default value: http://localhost:5000/auth/callback
