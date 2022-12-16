@@ -1,8 +1,10 @@
-Welcome to the Carbon-Forming wiki!
-
-* [Environment Variables](Environment-Variables)
+# Welcome to the Carbon-Forming wiki!
 
 ### Infrastructure
 
 * [Authentication](Authentication)
 * [Schema](Schema)
+
+### Settings
+
+* [Environment Variables](Environment-Variables)
