@@ -43,6 +43,7 @@ erDiagram
     map projects "map<Project.id, Project>"
     map results "map<Project.id', Ranking>"
     boolean results_disabled
+    string image "FileUpload"
   }
 
   Project {
