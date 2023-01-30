@@ -22,7 +22,7 @@ erDiagram
     string region "state/region/province"
     string country
     string description
-    string avatar "FileUpload"
+    object avatar "FileUpload"
     boolean terms
     array discord_members "string[]"
     map members "map<User.id, TeamRole>"
@@ -43,7 +43,7 @@ erDiagram
     map projects "map<Project.id, Project>"
     map results "map<Project.id', Ranking>"
     boolean results_disabled
-    string image "FileUpload"
+    object image "FileUpload"
   }
 
   Project {
@@ -52,7 +52,7 @@ erDiagram
     array materials "Material[]"
     string design_doc_link "url to remote file"
     boolean terms
-    string image "FileUpload"
+    object image "FileUpload"
     object team "Team"
     object competition "Competition"
   }
