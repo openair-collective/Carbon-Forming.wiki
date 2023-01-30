@@ -10,6 +10,7 @@ erDiagram
   Ranking ||..|| Competition : belongs_to
   Project ||..|{ Material : contains
   Project ||..|| FileUpload : has
+  Competition ||..|| FileUpload : has
 
   User {
     string id PK "discordId"
