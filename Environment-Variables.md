@@ -7,7 +7,8 @@ Support Vite [Env Variables and Modes](https://vitejs.dev/guide/env-and-mode.htm
 | VITE_DISCORD_GUILD_ID | OpenAir Discord Guild/Server ID |
 | VITE_FIREBASE_REDIRECT_PATH | Firebase Redirect cloud function path |
 | VITE_FIREBASE_TOKEN_PATH | Firebase Token cloud function path |
-| VITE_DISCORD_ADMIN_IDS | Comma separated list of Admin discord IDs
+| VITE_DISCORD_ADMIN_IDS | Comma separated list of Admin discord IDs (optional) |
+| VITE_DISCORD_ADMIN_ROLE_IDS | Comma separated list of Carbon Formers Admin Role IDs in Discord (optional) |
 
 ### Firebase Config Object Values
 
