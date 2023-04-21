@@ -59,11 +59,6 @@ erDiagram
     string url 
   }
 
-  Ranking {
-    number position
-    any value 
-  }
-
   FileUpload {
     string url
     string filename
