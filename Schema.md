@@ -34,16 +34,9 @@ erDiagram
     string id PK
     string name
     string description
-    string rules
-    string success_criteria
-    string judging_criteria
-    string assessment_metric
     datetime start_date
     datetime end_date
-    array prizes "string[]"
     map projects "map<Project.id, Project>"
-    map results "map<Project.id', Ranking>"
-    boolean results_disabled
     object image "FileUpload"
   }
 
