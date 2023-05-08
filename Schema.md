@@ -44,7 +44,6 @@ erDiagram
     string name
     array materials "Material[]"
     string design_doc_link "url to remote file"
-    boolean terms
     object image "FileUpload"
     object team "Team"
     object competition "Competition"
