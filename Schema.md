@@ -2,13 +2,7 @@
 
 ```mermaid
 erDiagram
-  User ||..|{ Team : contains
-  Team ||..|{ User : contains
-  Team ||..|| FileUpload : has
-  Project ||..|| Team : belongs_to
-  Project ||..|| Competition : belongs_to
-  Project ||..|{ Material : contains
-  Project ||..|| FileUpload : has
+
   Competition ||..|| FileUpload : has
 
   User {
